@@ -1,0 +1,50 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" /><meta name="theme-color" content="#f7faff" /><title>Problem OS</title><link rel="manifest" href="manifest.webmanifest" /><link rel="apple-touch-icon" href="icons/icon-192.png" /><link rel="stylesheet" href="styles.css" /></head><body><div class="app-shell">
+<header class="topbar"><div><p class="eyebrow">Opportunity Discovery Dashboard</p><h1>Problem OS</h1></div><button id="themeBtn" class="icon-btn" aria-label="Toggle theme">◐</button></header>
+<main>
+<section id="dashboard" class="view active"><p class="eyebrow">Today · <span id="todayDate"></span></p><section class="hero-card"><h2 id="greeting">Good morning, Rob.</h2><p class="muted">Here’s what is worth solving.</p><div class="summary-list" id="domainCards"></div></section><section class="panel"><div class="panel-head"><h3>7-Day Discovery</h3><span id="trendLabel" class="mini-badge">Building signal</span></div><div id="weekBars" class="trend"></div></section><section class="panel"><div class="panel-head"><h3>Today’s problem evidence</h3><span id="entryCount" class="muted small">0 entries</span></div><div id="todayEntries" class="entry-list"></div></section></section>
+<section id="capture" class="view"><div class="domain-title"><span style="color:var(--blue)">Capture</span><h2>What did you learn?</h2></div><div class="date-pill"><button type="button">‹</button><span>Today</span><button type="button">›</button></div><form class="quick-form" data-domain="capture"><textarea placeholder="Example: employees cannot find internal information; managers spend hours chasing updates; buyers already pay for workaround tools..." required></textarea><input id="captureType" type="hidden" name="domain" value="pain" /><div class="type-grid"><button class="type-option active" data-type="pain" type="button">!<span>Pain</span></button><button class="type-option" data-type="frequency" type="button">↻<span>Frequency</span></button><button class="type-option" data-type="spend" type="button">$<span>Spend</span></button><button class="type-option" data-type="audience" type="button">◌<span>Audience</span></button><button class="type-option" data-type="evidence" type="button">◉<span>Evidence</span></button><button class="type-option" data-type="fit" type="button">◆<span>Fit</span></button></div><button class="primary-btn" type="submit">Save Problem Entry</button></form></section>
+
+      <section id="pain" class="view domain-view" data-domain="pain">
+        <div class="domain-title"><span>Intensity</span><h2>Pain</h2></div>
+        <div class="date-pill"><button type="button">‹</button><span>Today</span><button type="button">›</button></div>
+        <section class="card metric-card pain-accent"><div><div class="metric-label">Today</div><div class="metric-value" id="painMetric">0 entries</div><p class="muted small" id="painSub">Not logged</p></div><div class="ring"><span id="painScore">0</span><small>/100</small></div></section>
+        <form class="quick-form" data-domain="pain"><textarea placeholder="How painful is this problem? What frustration, risk, or cost does it create?" required></textarea><button class="primary-btn" type="submit">Save Pain</button></form>
+        <h3>Quick Add</h3><div class="chips" data-target="pain"></div><h3>Pain Log</h3><div class="domain-entries"></div>
+      </section>
+      <section id="frequency" class="view domain-view" data-domain="frequency">
+        <div class="domain-title"><span>Recurrence</span><h2>Frequency</h2></div>
+        <div class="date-pill"><button type="button">‹</button><span>Today</span><button type="button">›</button></div>
+        <section class="card metric-card frequency-accent"><div><div class="metric-label">Today</div><div class="metric-value" id="frequencyMetric">0 entries</div><p class="muted small" id="frequencySub">Not logged</p></div><div class="ring"><span id="frequencyScore">0</span><small>/100</small></div></section>
+        <form class="quick-form" data-domain="frequency"><textarea placeholder="How often does this problem happen? Daily, weekly, repeatedly, seasonally?" required></textarea><button class="primary-btn" type="submit">Save Frequency</button></form>
+        <h3>Quick Add</h3><div class="chips" data-target="frequency"></div><h3>Frequency Log</h3><div class="domain-entries"></div>
+      </section>
+      <section id="spend" class="view domain-view" data-domain="spend">
+        <div class="domain-title"><span>Budget</span><h2>Spend</h2></div>
+        <div class="date-pill"><button type="button">‹</button><span>Today</span><button type="button">›</button></div>
+        <section class="card metric-card spend-accent"><div><div class="metric-label">Today</div><div class="metric-value" id="spendMetric">0 entries</div><p class="muted small" id="spendSub">Not logged</p></div><div class="ring"><span id="spendScore">0</span><small>/100</small></div></section>
+        <form class="quick-form" data-domain="spend"><textarea placeholder="Are people already spending money, time, software, labor, or consulting on this?" required></textarea><button class="primary-btn" type="submit">Save Spend</button></form>
+        <h3>Quick Add</h3><div class="chips" data-target="spend"></div><h3>Spend Log</h3><div class="domain-entries"></div>
+      </section>
+      <section id="audience" class="view domain-view" data-domain="audience">
+        <div class="domain-title"><span>Who</span><h2>Audience</h2></div>
+        <div class="date-pill"><button type="button">‹</button><span>Today</span><button type="button">›</button></div>
+        <section class="card metric-card audience-accent"><div><div class="metric-label">Today</div><div class="metric-value" id="audienceMetric">0 entries</div><p class="muted small" id="audienceSub">Not logged</p></div><div class="ring"><span id="audienceScore">0</span><small>/100</small></div></section>
+        <form class="quick-form" data-domain="audience"><textarea placeholder="Who experiences this most intensely? Who is the user, buyer, or champion?" required></textarea><button class="primary-btn" type="submit">Save Audience</button></form>
+        <h3>Quick Add</h3><div class="chips" data-target="audience"></div><h3>Audience Log</h3><div class="domain-entries"></div>
+      </section>
+      <section id="evidence" class="view domain-view" data-domain="evidence">
+        <div class="domain-title"><span>Proof</span><h2>Evidence</h2></div>
+        <div class="date-pill"><button type="button">‹</button><span>Today</span><button type="button">›</button></div>
+        <section class="card metric-card evidence-accent"><div><div class="metric-label">Today</div><div class="metric-value" id="evidenceMetric">0 entries</div><p class="muted small" id="evidenceSub">Not logged</p></div><div class="ring"><span id="evidenceScore">0</span><small>/100</small></div></section>
+        <form class="quick-form" data-domain="evidence"><textarea placeholder="What proof exists? Quote, complaint, behavior, search result, repeated request, observation." required></textarea><button class="primary-btn" type="submit">Save Evidence</button></form>
+        <h3>Quick Add</h3><div class="chips" data-target="evidence"></div><h3>Evidence Log</h3><div class="domain-entries"></div>
+      </section>
+      <section id="fit" class="view domain-view" data-domain="fit">
+        <div class="domain-title"><span>Advantage</span><h2>Fit</h2></div>
+        <div class="date-pill"><button type="button">‹</button><span>Today</span><button type="button">›</button></div>
+        <section class="card metric-card fit-accent"><div><div class="metric-label">Today</div><div class="metric-value" id="fitMetric">0 entries</div><p class="muted small" id="fitSub">Not logged</p></div><div class="ring"><span id="fitScore">0</span><small>/100</small></div></section>
+        <form class="quick-form" data-domain="fit"><textarea placeholder="Why are you or your toolset uniquely suited to solve this?" required></textarea><button class="primary-btn" type="submit">Save Fit</button></form>
+        <h3>Quick Add</h3><div class="chips" data-target="fit"></div><h3>Fit Log</h3><div class="domain-entries"></div>
+      </section>
+<section id="settings" class="view"><div class="domain-title"><span style="color:var(--blue)">Control</span><h2>More</h2></div><section class="panel"><h3>Data</h3><div class="settings-actions"><button id="exportBtn">Export JSON</button><label class="file-btn">Import JSON<input id="importFile" type="file" accept="application/json" hidden /></label><button id="clearBtn" class="danger">Clear All</button></div><p class="muted small">All entries are stored locally on this device.</p></section><section class="panel"><h3>Product frame</h3><p class="muted">Problem OS helps vet consumer-validated problems through pain, frequency, spend, audience, evidence, and founder fit.</p></section></section>
+</main><nav class="bottom-nav" aria-label="Primary navigation"><button class="nav-btn active" data-view="dashboard">⌂<span>Home</span></button><button class="nav-btn" data-view="capture">＋<span>Capture</span></button><button class="nav-btn" data-view="pain">!<span>Pain</span></button><button class="nav-btn" data-view="evidence">◉<span>Evidence</span></button><button class="nav-btn" data-view="fit">◆<span>Fit</span></button><button class="nav-btn" data-view="settings">☰<span>More</span></button></nav></div><script src="app.js"></script></body></html>
